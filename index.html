@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Squish &amp; Scribble Co. — Handmade Stickers &amp; Stationery Boxes</title>
+  <meta name="description" content="Handmade stickers, cute stationery, squishy boxes, and self-care boxes from Squish &amp; Scribble Co. in Greece. Shop ready-made boxes or build your own." />
+
+  <!-- Google Fonts: Fredoka for bubbly headings, Plus Jakarta Sans for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+/* =========================================================
+   Squish & Scribble Co. — stylesheet
+   Easy edits live at the top: colors, fonts, and corner sizes.
+   ========================================================= */
+
+:root {
+  /* 🎨 COLOR PALETTE — change a color here and it updates the whole site */
+  --cream: #FFFDF9;
+  --white: #FFFFFF;
+  --pink: #FF8FAB;
+  --pink-deep: #F06292;
+  --mint: #72EFDD;
+  --mint-deep: #2BB8A8;
+  --yellow: #FFD166;
+  --lavender: #BDB2FF;
+  --lavender-deep: #8B7CF6;
+  --ink: #2B2D42;
+  --muted: #5E6178;
+  --line: #F0E6DC;
+  --shadow: 0 16px 40px rgba(43, 45, 66, 0.08);
+  --shadow-hover: 0 20px 44px rgba(255, 143, 171, 0.22);
+
+  /* 🔤 FONTS */
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+
+  /* ⬜ CORNERS */
+  --radius: 20px;
+  --pill: 999px;
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, .logo-text, .btn, .eyebrow, .step-num, .float-badge {
+  font-family: var(--font-display);
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+
+h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); font-weight: 700; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 650; }
+h3 { font-size: 1.45rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: inherit; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ---------- Soft background blobs ---------- */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.45;
+}
+
+.blob-pink { width: 280px; height: 280px; background: #FFD0DC; top: 80px; left: -80px; }
+.blob-mint { width: 240px; height: 240px; background: #C9F8F1; top: 420px; right: -70px; }
+.blob-yellow { width: 180px; height: 180px; background: #FFE7A8; bottom: 120px; left: 12%; }
+.blob-lavender { width: 220px; height: 220px; background: #E4DEFF; bottom: -40px; right: 18%; }
+
+.site-header,
+main,
+.site-footer,
+.cart-drawer,
+.modal {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(43, 45, 66, 0.06);
+}
+
+.nav {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.92rem;
+  padding: 8px 12px;
+  border-radius: var(--pill);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  background: #FFE4EC;
+}
+
+.cart-btn {
+  border: 0;
+  background: var(--ink);
+  color: white;
+  border-radius: var(--pill);
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease;
+}
+
+.cart-btn:hover,
+.btn:hover,
+.choice:hover,
+.inside-card:hover,
+.product-card:hover,
+.sticker-card:hover,
+.size-option:hover {
+  transform: translateY(-4px);
+}
+
+.cart-count {
+  background: var(--pink);
+  color: var(--ink);
+  border-radius: var(--pill);
+  padding: 0 7px;
+  min-width: 1.6rem;
+  text-align: center;
+}
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: white;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 4px auto;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+/* ---------- Layout helpers ---------- */
+.section {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 72px 0 24px;
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 8px;
+  color: var(--pink-deep);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.section-lead,
+.hero-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--pill);
+  padding: 13px 22px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--ink);
+  border: 2px solid #F3D5DF;
+}
+
+.btn-block { width: 100%; }
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.icon-btn {
+  border: 0;
+  background: #FFF4F7;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+  padding-top: 48px;
+  padding-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0 18px;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-pills li {
+  background: white;
+  border-radius: var(--pill);
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  box-shadow: var(--shadow);
+}
+
+.hero-visual {
+  min-height: 420px;
+}
+
+.showcase-card {
+  position: relative;
+  height: 460px;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), transparent 36%),
+    linear-gradient(160deg, #FFD6E4 0%, #E7E2FF 48%, #C9F8F1 100%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.showcase-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: 24px;
+  top: 24px;
+  background: var(--yellow);
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.7;
+}
+
+.mini-box {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 230px;
+  transform: translate(-50%, -50%);
+}
+
+.mini-box-lid {
+  height: 42px;
+  background: #FF8FAB;
+  border-radius: 16px 16px 6px 6px;
+  box-shadow: 0 8px 0 #F06292;
+}
+
+.mini-box-body {
+  position: relative;
+  height: 170px;
+  margin-top: 8px;
+  background: white;
+  border-radius: 8px 8px 22px 22px;
+  box-shadow: var(--shadow);
+}
+
+.art-sticker {
+  position: absolute;
+  font-size: 1.6rem;
+  animation: floaty 3.4s ease-in-out infinite;
+}
+
+.art-sticker-a { left: 18px; top: 22px; }
+.art-sticker-b { right: 22px; top: 36px; animation-delay: 0.4s; }
+.art-sticker-c { left: 42%; top: 18px; animation-delay: 0.8s; }
+
+.squishy-ball {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  width: 62px;
+  height: 54px;
+  background: #FFD166;
+  border-radius: 50% 50% 46% 46%;
+  box-shadow: inset -6px -6px 0 rgba(255, 255, 255, 0.35);
+}
+
+.pen-row {
+  position: absolute;
+  right: 22px;
+  bottom: 28px;
+  display: flex;
+  gap: 6px;
+}
+
+.pen-row i {
+  display: block;
+  width: 10px;
+  height: 72px;
+  border-radius: 8px;
+}
+
+.pen-row i:nth-child(1) { background: #FF8FAB; }
+.pen-row i:nth-child(2) { background: #72EFDD; }
+.pen-row i:nth-child(3) { background: #BDB2FF; }
+
+.float-badge {
+  position: absolute;
+  background: white;
+  border-radius: var(--pill);
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  box-shadow: var(--shadow);
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.badge-1 { top: 28px; left: 18px; }
+.badge-2 { right: 16px; top: 46%; background: #FFF6D8; }
+.badge-3 { left: 22px; bottom: 28px; background: #E7FFFB; animation-delay: 0.6s; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ---------- What's inside ---------- */
+.inside-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.inside-card {
+  background: white;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  text-align: left;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  min-height: 168px;
+}
+
+.inside-card:hover,
+.inside-card:focus-visible {
+  box-shadow: var(--shadow-hover);
+}
+
+.inside-emoji {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.inside-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.inside-card span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.inside-hint {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- Catalog ---------- */
+.size-toggle-wrap {
+  margin-bottom: 22px;
+}
+
+.size-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: white;
+  padding: 8px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.size-option {
+  border: 0;
+  background: transparent;
+  border-radius: 18px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 650;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.size-option small {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.size-option.is-active {
+  background: #FFE4EC;
+}
+
+.size-note {
+  margin: 12px 4px 0;
+  color: var(--muted);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.product-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* PHOTO SPOT: each .product-art block is where a real product photo can go.
+   See the HTML comments JavaScript adds above each artwork area. */
+.product-art {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.product-art .orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.product-art .doodle {
+  position: absolute;
+  font-size: 2rem;
+}
+
+.theme-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--pill);
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.product-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.product-body h3 { margin: 0; }
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.item-list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.product-body .btn { margin-top: auto; }
+
+/* Theme artwork gradients */
+.art-kawaii { background: linear-gradient(145deg, #FFD0DC, #E4DEFF 55%, #C9F8F1); }
+.art-boba { background: linear-gradient(145deg, #FFF1D6, #FFD0DC 50%, #FFE7A8); }
+.art-study { background: linear-gradient(145deg, #E5F3E8, #F4EFE4 55%, #D7EFE4); }
+.art-pixel { background: linear-gradient(145deg, #D8FFB0, #E4DEFF 50%, #C8B6FF); }
+.art-ocean { background: linear-gradient(145deg, #C9F8F1, #B9E4FF 55%, #D7F3FF); }
+
+/* ---------- Builder ---------- */
+.builder-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.step-card {
+  background: white;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 0 0 14px;
+  box-shadow: var(--shadow);
+}
+
+.step-card legend {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+  padding: 0 4px;
+  margin-bottom: 12px;
+}
+
+.step-card legend small {
+  font-family: var(--font-body);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: 0.95rem;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.choice-grid.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.choice {
+  border: 2px solid #F3E7DE;
+  background: #FFFDF9;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.choice.is-selected {
+  border-color: var(--pink);
+  background: #FFF4F7;
+}
+
+.choice strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.choice small {
+  color: var(--muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: -2px;
+  border: 1px solid rgba(43, 45, 66, 0.08);
+}
+
+textarea,
+input[type="text"] {
+  width: 100%;
+  border: 2px solid #F0E6DC;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: white;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+.choice:focus-visible,
+.btn:focus-visible,
+.cart-btn:focus-visible,
+.size-option:focus-visible,
+.inside-card:focus-visible,
+.nav-links a:focus-visible,
+.icon-btn:focus-visible {
+  outline: 3px solid #BDB2FF;
+  outline-offset: 2px;
+}
+
+.char-count {
+  margin: 6px 2px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.summary-card {
+  position: sticky;
+  top: 92px;
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 2px solid #FFE4EC;
+}
+
+.summary-preview {
+  height: 120px;
+  border-radius: 18px;
+  margin: 8px 0 14px;
+  background: linear-gradient(145deg, #FFD0DC, #E4DEFF);
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-preview .preview-emoji {
+  position: absolute;
+  font-size: 2.2rem;
+  right: 16px;
+  bottom: 12px;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #F0E6DC;
+  font-size: 0.92rem;
+}
+
+.summary-list span { color: var(--muted); }
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.summary-total strong {
+  font-size: 1.7rem;
+}
+
+/* ---------- Self-care boxes ---------- */
+.art-spa { background: linear-gradient(145deg, #E4DEFF, #C8B6FF 55%, #C9F8F1); }
+.art-glow { background: linear-gradient(145deg, #FFF6D8, #FFE7A8 50%, #FFD0DC); }
+.art-onthego { background: linear-gradient(145deg, #C9F8F1, #E7FFFB 45%, #FFD0DC); }
+
+#self-care,
+#care-builder,
+#careSummary { scroll-margin-top: 92px; }
+
+.care-heading { margin-bottom: 16px; }
+.care-heading-spaced { margin-top: 48px; }
+
+.care-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  align-content: space-between;
+  border: 2px solid #F3E7DE;
+  background: #FFFDF9;
+  border-radius: 16px;
+  padding: 12px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.care-item.is-selected {
+  border-color: var(--pink);
+  background: #FFF4F7;
+}
+
+.care-emoji {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #EFEAFF;
+  font-size: 1.5rem;
+}
+
+.care-text strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.care-text small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.care-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.care-item-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.care-item .qty-controls { background: #F3E7DE; }
+.care-item.is-selected .qty-controls { background: #FFD6E4; }
+.care-qty { min-width: 1.2em; text-align: center; }
+.care-item .qty-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+.care-item .qty-controls button:focus-visible,
+.care-clear:focus-visible,
+.care-mobile-total:focus-visible {
+  outline: 3px solid #BDB2FF;
+  outline-offset: 2px;
+}
+
+.care-preview {
+  min-height: 90px;
+  border-radius: 18px;
+  margin: 8px 0 14px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 6px 10px;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  background: linear-gradient(145deg, #E4DEFF, #FFD0DC 55%, #C9F8F1);
+}
+
+.care-preview.is-empty { background: #F7F2EC; }
+.care-preview.is-empty span { opacity: 0.45; }
+
+.care-empty {
+  text-align: center;
+  border: 2px dashed #F0C9D6;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.care-empty strong { font-family: var(--font-display); }
+.care-empty p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+/* A long list scrolls so the Add button stays on screen */
+#careList { max-height: 220px; overflow-y: auto; padding-right: 6px; }
+#careList li { padding: 5px 0; }
+#careList strong { white-space: nowrap; }
+
+.care-clear {
+  display: block;
+  margin: 10px auto 0;
+}
+
+.care-clear[hidden] { display: none; }
+
+/* Hidden on big screens, where the summary stays beside the picker */
+.care-mobile-total { display: none; }
+
+/* ---------- Sticker gallery ---------- */
+.promise-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.promise-banner span {
+  background: white;
+  border-radius: var(--pill);
+  padding: 8px 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sticker-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.18s ease;
+}
+
+.sticker-art {
+  height: 140px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+
+.sticker-card:hover .sticker-art,
+.sticker-card:focus-within .sticker-art {
+  animation: wiggle 0.45s ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg) scale(1.04); }
+  75% { transform: rotate(8deg) scale(1.04); }
+}
+
+.sticker-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.sticker-card p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-item {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  border: 0;
+  background: white;
+  text-align: left;
+  padding: 16px 18px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 650;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-question .faq-icon {
+  transition: transform 0.18s ease;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 18px 16px;
+  color: var(--muted);
+}
+
+.faq-item.is-open .faq-answer {
+  display: block;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  width: min(1160px, calc(100% - 32px));
+  margin: 40px auto 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.footer-small { font-size: 0.9rem; }
+
+/* Order email links in the footer, receipt, and FAQ */
+.order-email {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--pink-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.receipt-text,
+.copy-status { overflow-wrap: anywhere; }
+
+/* ---------- Cart drawer ---------- */
+.drawer-backdrop,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 45, 66, 0.35);
+  z-index: 50;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 100%);
+  height: 100%;
+  background: var(--cream);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 40px rgba(43, 45, 66, 0.12);
+  transform: translateX(0);
+}
+
+.cart-drawer[hidden],
+.modal[hidden],
+.drawer-backdrop[hidden],
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.drawer-head,
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 18px 8px;
+}
+
+.drawer-head h2,
+.modal-head h2 { margin: 0; }
+
+.cart-body {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 18px 18px;
+}
+
+.drawer-foot {
+  padding: 12px 18px 20px;
+  border-top: 1px solid var(--line);
+  background: white;
+}
+
+.empty-cart {
+  background: white;
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.cart-item {
+  background: white;
+  border-radius: 18px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.cart-item h3 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+.cart-item p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFF4F7;
+  border-radius: var(--pill);
+  padding: 4px;
+}
+
+.qty-controls button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.remove-btn {
+  border: 0;
+  background: transparent;
+  color: var(--pink-deep);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Modals ---------- */
+.modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  background: white;
+  border-radius: 24px;
+  z-index: 70;
+  box-shadow: 0 24px 60px rgba(43, 45, 66, 0.2);
+  padding-bottom: 18px;
+}
+
+.modal form,
+.receipt-lead,
+.receipt-text,
+.receipt-modal .btn,
+.copy-status,
+.detail-modal p,
+.detail-modal h2 {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+
+.modal label,
+.delivery-fieldset {
+  display: block;
+  margin: 0 18px 12px;
+  font-weight: 650;
+}
+
+.modal input[type="text"],
+.modal textarea {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.check-row {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.delivery-fieldset {
+  border: 0;
+  padding: 0;
+}
+
+.radio-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #FFFDF9;
+  border: 2px solid #F0E6DC;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.radio-card strong { display: block; }
+.radio-card small { color: var(--muted); }
+
+.form-error {
+  color: #B4234A;
+  font-weight: 700;
+  margin: 0 18px 10px;
+}
+
+.receipt-text {
+  white-space: pre-wrap;
+  background: #FFFDF9;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px dashed #F0C9D6;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+}
+
+.copy-status {
+  min-height: 1.2em;
+  color: var(--mint-deep);
+  font-weight: 700;
+}
+
+.detail-modal {
+  text-align: center;
+  padding-top: 28px;
+}
+
+.detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.detail-emoji {
+  font-size: 3rem;
+}
+
+/* ---------- Toast & confetti ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: white;
+  padding: 10px 16px;
+  border-radius: var(--pill);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 80;
+  font-weight: 700;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* ---------- Responsive ---------- */
+/* Make room for the extra menu link on medium screens */
+@media (min-width: 761px) and (max-width: 1120px) {
+  .nav { gap: 10px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 7px; font-size: 0.85rem; white-space: nowrap; }
+  .cart-btn { white-space: nowrap; flex-shrink: 0; }
+}
+
+@media (min-width: 761px) and (max-width: 1040px) {
+  .logo { flex-shrink: 1; min-width: 0; }
+  .logo-icon { flex-shrink: 0; }
+  .logo-text { font-size: 1rem; line-height: 1.2; }
+  .nav-links a { padding: 8px 5px; font-size: 0.8rem; }
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .builder-layout,
+  .product-grid,
+  .inside-grid,
+  .sticker-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero { grid-template-columns: 1fr; }
+  .builder-layout { grid-template-columns: 1fr; }
+  .summary-card { position: static; }
+  .inside-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid { grid-template-columns: 1fr 1fr; }
+
+  #careList { max-height: none; }
+
+  .care-mobile-total {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 18px;
+    border-radius: var(--pill);
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+  }
+
+  .care-mobile-total strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--yellow);
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 16px;
+    right: 16px;
+    background: white;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+  }
+
+  .nav-links.is-open { display: flex; }
+
+  .nav { gap: 10px; }
+  .nav-toggle { flex-shrink: 0; }
+
+  .cart-btn { margin-left: 0; flex-shrink: 0; white-space: nowrap; }
+
+  .logo { flex-shrink: 1; min-width: 0; }
+  .logo-icon { flex-shrink: 0; }
+  .logo-text { font-size: 1rem; max-width: 150px; line-height: 1.2; }
+
+  .product-grid,
+  .sticker-grid,
+  .choice-grid,
+  .choice-grid.two,
+  .size-toggle,
+  .inside-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual { min-height: 380px; }
+  .showcase-card { height: 400px; }
+  .section { padding-top: 52px; }
+}
+
+/* Narrow phones: keep the Cart button fully on screen */
+@media (max-width: 480px) {
+  .nav { width: calc(100% - 24px); gap: 8px; }
+  .logo { gap: 6px; }
+  .logo-icon { width: 34px; height: 34px; }
+  .logo-text { font-size: 0.95rem; }
+  .nav-toggle { width: 40px; height: 40px; padding: 0; }
+  .cart-btn { padding: 8px 10px; gap: 4px; font-size: 0.9rem; }
+  .cart-count { padding: 0 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Soft background blobs (decoration only) -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-mint"></span>
+    <span class="blob blob-yellow"></span>
+    <span class="blob blob-lavender"></span>
+  </div>
+
+  <!-- =========================================================
+       1. STICKY TOP NAVIGATION
+       Easy edit: change the brand name in the logo text below.
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="#top" aria-label="Squish and Scribble Co. home">
+        <!-- Custom SVG sparkle + pencil icon -->
+        <svg class="logo-icon" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+          <rect x="6" y="28" width="10" height="14" rx="2" fill="#FFD166" transform="rotate(-28 11 35)" />
+          <path d="M14 8 L34 28 L28 34 L8 14 Z" fill="#FF8FAB" />
+          <path d="M34 28 L38 32 L32 38 L28 34 Z" fill="#2B2D42" />
+          <path d="M8 14 L14 8 L16 12 L10 18 Z" fill="#FFD6E4" />
+          <path d="M36 6 l1.6 3.4 3.6.4-2.7 2.5.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.5 3.6-.4z" fill="#FFD166" />
+          <circle cx="42" cy="16" r="1.6" fill="#72EFDD" />
+          <circle cx="32" cy="4" r="1.3" fill="#BDB2FF" />
+        </svg>
+        <span class="logo-text">
+          <!-- ✏️ BRAND NAME: change this text to rename the shop -->
+          Squish &amp; Scribble Co.
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#catalog">Ready-Made Boxes</a>
+        <a href="#builder">Build Your Box</a>
+        <a href="#self-care">Self-Care</a>
+        <a href="#whats-inside">What's Inside</a>
+        <a href="#gallery">Sticker Gallery</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <button class="cart-btn" id="cartButton" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+        <span class="cart-btn-label">Cart</span>
+        <span class="cart-count" id="cartCount" aria-live="polite">(0)</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO
+         ========================================================= -->
+    <section class="hero section" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Handmade in Greece · Cute stationery boxes</p>
+        <h1>Unbox Creativity, Cute Stationery &amp; Squishies!</h1>
+        <p class="hero-sub">
+          Every box is packed with our own hand-drawn stickers, smooth pens, and a squishy.
+          Pick a themed bundle, or build a custom box that feels just like you.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Shop Ready-Made Boxes</a>
+          <a class="btn btn-secondary" href="#builder">Build a Custom Box</a>
+          <a class="btn btn-secondary" href="#self-care">Shop Self-Care Boxes</a>
+        </div>
+        <ul class="hero-pills">
+          <li>100% original stickers</li>
+          <li>Pay when you get your box</li>
+          <li>Athens pickup &amp; Box Now</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <!-- PHOTO: Once you photograph a sample box, you can put the picture here.
+             Example:
+             <img class="hero-photo" src="photos/hero-box.jpg" alt="A packed Squish and Scribble stationery box" />
+             Then hide the CSS showcase card if you like. -->
+        <div class="showcase-card" aria-hidden="true">
+          <div class="showcase-glow"></div>
+          <div class="mini-box">
+            <div class="mini-box-lid"></div>
+            <div class="mini-box-body">
+              <span class="art-sticker art-sticker-a">🐱</span>
+              <span class="art-sticker art-sticker-b">🧋</span>
+              <span class="art-sticker art-sticker-c">⭐</span>
+              <div class="squishy-ball"></div>
+              <div class="pen-row">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+          <div class="float-badge badge-1">100% Original Handmade Stickers!</div>
+          <div class="float-badge badge-2">Includes a Squishy!</div>
+          <div class="float-badge badge-3">Made in Greece 🇬🇷</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. WHAT'S INSIDE EVERY DELUXE BOX
+         Cards are built by JavaScript from the DELUXE_ITEMS list
+         in the <script> section at the bottom of this file. Click a card to read a fun detail.
+         ========================================================= -->
+    <section class="section" id="whats-inside">
+      <div class="section-head">
+        <p class="eyebrow">The Deluxe Box · €30</p>
+        <h2>What's Inside Every Deluxe Box</h2>
+        <p class="section-lead">Eight happy surprises, packed by hand. Tap a card to peek at the details.</p>
+      </div>
+      <div class="inside-grid" id="insideGrid"></div>
+      <p class="inside-hint" id="insideHint">Tap any card to open its little secret.</p>
+    </section>
+
+    <!-- =========================================================
+         4. READY-MADE BOXES CATALOG
+         The size toggle and product cards are drawn by JavaScript
+         from PRODUCTS and BOX_SIZES in the <script> section at the bottom of this file.
+         ========================================================= -->
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <p class="eyebrow">Pick a theme</p>
+        <h2>Ready-Made Boxes</h2>
+        <p class="section-lead">Flip the switch to choose a Deluxe Box or a Mini School Pocket-Money Box. Prices and item lists update right away.</p>
+      </div>
+
+      <div class="size-toggle-wrap">
+        <div class="size-toggle" role="group" aria-label="Box size">
+          <button class="size-option is-active" type="button" data-size="deluxe" aria-pressed="true">
+            Deluxe Box
+            <small>€30 · Full 14-Piece Bundle</small>
+          </button>
+          <button class="size-option" type="button" data-size="mini" aria-pressed="false">
+            Mini Box
+            <small>€15 · School Pocket-Money Edition</small>
+          </button>
+        </div>
+        <p class="size-note" id="sizeNote">Showing the full Deluxe bundle: 14 pieces, including a squishy.</p>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- =========================================================
+         5. BUILD YOUR OWN CUSTOM BOX
+         ========================================================= -->
+    <section class="section builder-section" id="builder">
+      <div class="section-head">
+        <p class="eyebrow">Make it yours</p>
+        <h2>Build Your Own Custom Box</h2>
+        <p class="section-lead">Six little steps. Your summary and price update as you click.</p>
+      </div>
+
+      <div class="builder-layout">
+        <form class="builder-form" id="builderForm">
+          <!-- Step 1 -->
+          <fieldset class="step-card">
+            <legend><span class="step-num">1</span> Choose box size</legend>
+            <div class="choice-grid two" id="builderSize"></div>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset class="step-card">
+            <legend><span class="step-num">2</span> Pick a color palette</legend>
+            <div class="choice-grid" id="builderPalette"></div>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset class="step-card">
+            <legend><span class="step-num">3</span> Choose a squishy type</legend>
+            <div class="choice-grid" id="builderSquishy"></div>
+          </fieldset>
+
+          <!-- Step 4 -->
+          <fieldset class="step-card">
+            <legend><span class="step-num">4</span> Pick a handmade sticker pack</legend>
+            <div class="choice-grid" id="builderStickers"></div>
+          </fieldset>
+
+          <!-- Step 5 -->
+          <fieldset class="step-card">
+            <legend><span class="step-num">5</span> Add optional extras <small>+€2 each</small></legend>
+            <div class="choice-grid" id="builderExtras"></div>
+          </fieldset>
+
+          <!-- Step 6 -->
+          <fieldset class="step-card">
+            <legend><span class="step-num">6</span> Custom note or special request</legend>
+            <label class="sr-only" for="builderNote">Special requests</label>
+            <textarea id="builderNote" name="builderNote" maxlength="280" rows="4" placeholder="Example: please add a sleepy cat sticker, or pack this as a birthday gift."></textarea>
+            <p class="char-count"><span id="noteCount">0</span>/280</p>
+          </fieldset>
+        </form>
+
+        <aside class="summary-card" id="summaryCard" aria-live="polite">
+          <p class="eyebrow">Live preview</p>
+          <h3>Your Custom Box</h3>
+          <div class="summary-preview" id="summaryPreview" aria-hidden="true"></div>
+          <ul class="summary-list" id="summaryList"></ul>
+          <div class="summary-total">
+            <span>Total</span>
+            <strong id="summaryPrice">€30</strong>
+          </div>
+          <button class="btn btn-primary btn-block" id="addCustomBox" type="button">Add Custom Box to Cart</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5b. SELF-CARE BOXES
+         The ready-made cards and the item picker are drawn by JavaScript
+         from SELF_CARE_PRICES, SELF_CARE_ITEMS, and SELF_CARE_BOXES in the <script> section at the bottom of this file.
+         ========================================================= -->
+    <section class="section" id="self-care">
+      <div class="section-head">
+        <p class="eyebrow">A little time for you</p>
+        <h2>Self-Care Boxes</h2>
+        <p class="section-lead">Pick a ready-made self-care box or fill one with your own favorites. Each box costs the same as the items inside added together, and every box comes with a free handwritten note.</p>
+      </div>
+
+      <h3 class="care-heading">Ready-Made Self-Care Boxes</h3>
+      <div class="product-grid" id="careGrid"></div>
+
+      <h3 class="care-heading care-heading-spaced" id="care-builder">Build Your Own Self-Care Box</h3>
+      <div class="builder-layout">
+        <div class="builder-form">
+          <fieldset class="step-card">
+            <legend><span class="step-num">1</span> Choose your items <small>Pick as many as you like</small></legend>
+            <div class="choice-grid" id="careItems"></div>
+          </fieldset>
+
+          <!-- On phones, this bar keeps the total in view while you pick -->
+          <a class="care-mobile-total" href="#careSummary" aria-label="See your self-care box summary">
+            <span id="careMobileCount">0 items</span>
+            <strong id="careMobilePrice">€0</strong>
+            <span>See box ↓</span>
+          </a>
+
+          <fieldset class="step-card">
+            <legend><span class="step-num">2</span> Add a note <small>Free</small></legend>
+            <label class="sr-only" for="careNote">Message for your handwritten note</label>
+            <textarea id="careNote" maxlength="140" rows="3" placeholder="Write a message for your handwritten note, or leave this empty and we will write a kind one for you."></textarea>
+            <p class="char-count"><span id="careNoteCount">0</span>/140</p>
+          </fieldset>
+        </div>
+
+        <aside class="summary-card care-summary" id="careSummary">
+          <p class="eyebrow">Live preview</p>
+          <h3>Your Self-Care Box</h3>
+          <div class="care-preview" id="carePreview" aria-hidden="true"></div>
+
+          <!-- Shown only while nothing is picked -->
+          <div class="care-empty" id="careEmpty">
+            <strong>Your self-care box is empty</strong>
+            <p>Tap + on any item to start filling it.</p>
+          </div>
+
+          <ul class="summary-list" id="careList"></ul>
+          <div class="summary-total" aria-live="polite">
+            <span>Total</span>
+            <strong id="carePrice">€0</strong>
+          </div>
+          <button class="btn btn-primary btn-block" id="addCareBox" type="button" disabled>Add Self-Care Box to Cart</button>
+          <button class="remove-btn care-clear" id="clearCareBox" type="button" hidden>Clear all items</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. STICKER GALLERY
+         ========================================================= -->
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <p class="eyebrow">Copyright promise</p>
+        <h2>Original Handmade Sticker Gallery</h2>
+        <p class="section-lead">
+          Every sticker is drawn and cut by us. No copied characters, no borrowed art —
+          just original doodles you will not find in any other shop.
+        </p>
+      </div>
+      <div class="promise-banner">
+        <span>✏️ Hand-drawn</span>
+        <span>✂️ Hand-cut</span>
+        <span>💛 100% original art</span>
+      </div>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </section>
+
+    <!-- =========================================================
+         7. FAQ ACCORDION
+         ========================================================= -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <p class="eyebrow">Good to know</p>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <!-- ✏️ BRAND NAME and contact note: edit freely -->
+      Squish &amp; Scribble Co. · Handmade stationery, squishy boxes &amp; self-care boxes from Greece.
+    </p>
+    <!-- ✉️ ORDER EMAIL: change ORDER_EMAIL in the EASY SETTINGS part of the code -->
+    <p>Send your order by email to <a class="order-email" href="mailto:order.scribble.co@gmail.com" data-order-email>order.scribble.co@gmail.com</a></p>
+    <p class="footer-small">Orders are confirmed by email after you copy your receipt and send it to us. For local orders, you pay when the box is given to you. For Box Now shipping, a parent can help with a transfer. A parent helps with payment if you are under 18.</p>
+  </footer>
+
+  <!-- =========================================================
+       8. SLIDE-OUT SHOPPING CART
+       ========================================================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="cartTitle">Your Cart</h2>
+      <button class="icon-btn" id="closeCart" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot">
+      <div class="summary-total">
+        <span>Grand total</span>
+        <strong id="cartTotal">€0</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="proceedOrder" type="button">Proceed to Order</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div class="modal-backdrop" id="checkoutBackdrop" hidden></div>
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-head">
+      <h2 id="checkoutTitle">Place Your Order</h2>
+      <button class="icon-btn" id="closeCheckout" type="button" aria-label="Close checkout">✕</button>
+    </div>
+
+    <form id="checkoutForm" novalidate>
+      <label>
+        Your name
+        <input type="text" id="orderName" name="orderName" autocomplete="name" required maxlength="80" />
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="under18" />
+        I am under 18
+      </label>
+
+      <label id="parentField">
+        Parent's name <span class="optional">(needed if you are under 18)</span>
+        <input type="text" id="parentName" name="parentName" maxlength="80" />
+      </label>
+
+      <label>
+        Phone, Instagram, or email
+        <input type="text" id="orderContact" name="orderContact" required maxlength="120" placeholder="So we can confirm your box" />
+      </label>
+
+      <fieldset class="delivery-fieldset">
+        <legend>Delivery method</legend>
+        <label class="radio-card">
+          <input type="radio" name="delivery" value="local" required />
+          <span>
+            <strong>Local</strong>
+            <small>Pay cash when the box is given to you.</small>
+          </span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="delivery" value="boxnow" />
+          <span>
+            <strong>Box Now locker shipping</strong>
+            <small>Shipping inside Greece · parent-assisted transfer</small>
+          </span>
+        </label>
+      </fieldset>
+
+      <label>
+        Notes
+        <textarea id="orderNotes" name="orderNotes" rows="3" maxlength="280" placeholder="Allergies, pickup spot, or a gift message"></textarea>
+      </label>
+
+      <p class="form-error" id="formError" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">Send My Order Request</button>
+    </form>
+  </div>
+
+  <!-- Receipt modal, shown after a successful order -->
+  <div class="modal-backdrop" id="receiptBackdrop" hidden></div>
+  <div class="modal receipt-modal" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle" hidden>
+    <div class="modal-head">
+      <h2 id="receiptTitle">Order Ready to Send!</h2>
+      <button class="icon-btn" id="closeReceipt" type="button" aria-label="Close receipt">✕</button>
+    </div>
+    <!-- ✉️ ORDER EMAIL: change ORDER_EMAIL in the EASY SETTINGS part of the code -->
+    <p class="receipt-lead">Copy this receipt and email it to <a class="order-email" href="mailto:order.scribble.co@gmail.com" data-order-email>order.scribble.co@gmail.com</a></p>
+    <pre class="receipt-text" id="receiptText"></pre>
+    <button class="btn btn-primary btn-block" id="copyOrder" type="button">Copy Order to Send</button>
+    <p class="copy-status" id="copyStatus" role="status"></p>
+  </div>
+
+  <!-- Detail popup for What's Inside cards -->
+  <div class="modal-backdrop" id="detailBackdrop" hidden></div>
+  <div class="modal detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <button class="icon-btn detail-close" id="closeDetail" type="button" aria-label="Close details">✕</button>
+    <div class="detail-emoji" id="detailEmoji"></div>
+    <h2 id="detailTitle"></h2>
+    <p id="detailText"></p>
+  </div>
+
+  <!-- Confetti canvas sits on top of the page -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast for small messages like "Added to cart" -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* =========================================================
+   Squish & Scribble Co. — website logic
+
+   Hi! This file makes the buttons, cart, and price calculator work.
+   If you want to change prices, box contents, or shop text, start
+   in the EASY SETTINGS section just below. You do not need to
+   understand every line to edit those lists.
+   ========================================================= */
+
+/* =========================================================
+   EASY SETTINGS
+   Change these values, then refresh the page.
+   ========================================================= */
+
+// ✏️ Shop name used on the order receipt
+const BRAND_NAME = "Squish & Scribble Co.";
+
+// ✉️ Order email. Customers send their receipt here.
+// Changing it updates the footer, receipt, copied text, and FAQ.
+const ORDER_EMAIL = "order.scribble.co@gmail.com";
+
+// 💶 Prices in euros. Change a number here to change the shop.
+const PRICES = {
+  deluxe: 30, // Deluxe Box
+  mini: 15,   // Mini Box
+  extra: 2    // Each optional extra in the custom builder
+};
+
+// 💶 Self-care prices in euros, one line for each item.
+// These were real shop prices when we checked them in December 2026.
+// Change a number here and every self-care box updates by itself.
+// You can use cents too, like 5.95.
+const SELF_CARE_PRICES = {
+  lipBalm: 6,     // Hydrating lip balm
+  sheetMask: 5,   // Hydrating sheet mask
+  handCream: 9,   // Hand cream
+  moisturizer: 9, // Mini face moisturizer
+  hairClips: 8,   // Pair of hair clips
+  hairTies: 6,    // Spiral hair ties
+  eyePatches: 5,  // Under-eye patches
+  lipMask: 5,     // Single-use lip mask
+  spotPatches: 6, // Spot patch stickers
+  bathBomb: 5     // Fizzy bath bomb
+};
+
+// The most of one item a customer can put in a custom self-care box
+const SELF_CARE_MAX = 5;
+
+// Self-care items customers can pick. Each "id" must match a name in SELF_CARE_PRICES.
+const SELF_CARE_ITEMS = [
+  { id: "lipBalm", label: "Hydrating lip balm", hint: "Pocket-size balm for soft lips", emoji: "💄" },
+  { id: "sheetMask", label: "Hydrating sheet mask", hint: "One soothing face mask", emoji: "🥒" },
+  { id: "handCream", label: "Hand cream", hint: "30 ml tube for your bag", emoji: "🧴" },
+  { id: "moisturizer", label: "Mini face moisturizer", hint: "30 ml daily moisturizer", emoji: "💧" },
+  { id: "hairClips", label: "Hair clips", hint: "A pair of snap clips", emoji: "🎀" },
+  { id: "hairTies", label: "Spiral hair ties", hint: "Gentle hold for ponytails and buns", emoji: "🌀" },
+  { id: "eyePatches", label: "Under-eye patches", hint: "One pair for tired eyes", emoji: "🌙" },
+  { id: "lipMask", label: "Lip mask", hint: "One single-use lip mask", emoji: "🍒" },
+  { id: "spotPatches", label: "Spot patch stickers", hint: "12 patches, some shaped like hearts or stars", emoji: "⭐" },
+  { id: "bathBomb", label: "Fizzy bath bomb", hint: "One scented bath bomb", emoji: "🛁" }
+];
+
+// Ready-made self-care boxes. List the item ids that go inside.
+// The box price is worked out by adding up those items.
+const SELF_CARE_BOXES = [
+  {
+    id: "spa",
+    name: "The Cozy Spa Night Box",
+    badge: "Relax & unwind",
+    artClass: "art-spa",
+    doodles: ["🛁", "🌙", "🥒"],
+    items: ["sheetMask", "eyePatches", "lipMask", "bathBomb"]
+  },
+  {
+    id: "glow",
+    name: "The Fresh Glow Box",
+    badge: "Everyday glow",
+    artClass: "art-glow",
+    doodles: ["💧", "⭐", "🌸"],
+    items: ["moisturizer", "lipBalm", "spotPatches", "sheetMask"]
+  },
+  {
+    id: "onthego",
+    name: "The On-the-Go Treats Box",
+    badge: "Fits in your bag",
+    artClass: "art-onthego",
+    doodles: ["🎀", "🧴", "💄"],
+    items: ["handCream", "lipBalm", "hairClips", "hairTies"]
+  }
+];
+
+// What's inside every Deluxe Box. Clicking a card shows "detail".
+const DELUXE_ITEMS = [
+  {
+    emoji: "📓",
+    title: "1 Aesthetic Notebook",
+    blurb: "Lined or dot-grid",
+    detail: "Pick lined pages for stories and lists, or dot-grid pages for doodles, planners, and neat notes. The cover matches your box colors."
+  },
+  {
+    emoji: "🌟",
+    title: "Original Handmade Stickers",
+    blurb: "Hand-drawn and cut by us",
+    detail: "Every sticker is drawn and cut by us. The art is 100% original, so you will not find these characters in another shop."
+  },
+  {
+    emoji: "🖊️",
+    title: "2 Smooth Gel Pens",
+    blurb: "Comfy colors for everyday writing",
+    detail: "Two gel pens that glide across the page. They are chosen to match the box theme, so your notes look as cute as your stickers."
+  },
+  {
+    emoji: "✏️",
+    title: "5 Wooden / Mechanical Pencils",
+    blurb: "A mix for school and sketching",
+    detail: "Five pencils for class, homework, and doodle breaks. Some boxes include wooden pencils, some include mechanical pencils, and some include both."
+  },
+  {
+    emoji: "👜",
+    title: "1 Matching Pencil Case",
+    blurb: "Keeps the set together",
+    detail: "A pencil case in the same color family as your box, so pens, pencils, and erasers stay together in your school bag."
+  },
+  {
+    emoji: "🧼",
+    title: "3 Cute Shaped Erasers",
+    blurb: "Little erasers with big personality",
+    detail: "Three shaped erasers, such as foods, animals, or tiny school icons. They actually erase, and they look adorable on your desk."
+  },
+  {
+    emoji: "🧸",
+    title: "1 Squishy",
+    blurb: "Slow-rising stress toy",
+    detail: "A soft squishy toy you can squeeze between classes. It rises back slowly, which makes it extra satisfying."
+  },
+  {
+    emoji: "💌",
+    title: "1 Handwritten Thank-You Card",
+    blurb: "A note packed just for you",
+    detail: "We write a thank-you card by hand and tuck it into your box, so opening it feels like getting a tiny letter."
+  }
+];
+
+// Ready-made boxes. Each theme has its own Deluxe list and Mini list.
+// PHOTO TIP: when you have real pictures, add photo: "photos/kawaii.jpg"
+// and the card will show that picture instead of the CSS artwork.
+const PRODUCTS = [
+  {
+    id: "kawaii",
+    name: "The Kawaii Pastel Box",
+    badge: "Pink · Lavender · Mint",
+    artClass: "art-kawaii",
+    doodles: ["🐾", "😴", "🌸"],
+    deluxeItems: [
+      "Pastel notebook, lined or dot-grid",
+      "Sleepy animal handmade stickers",
+      "2 gel pens in pink and mint",
+      "5 pencils",
+      "Matching pastel pencil case",
+      "3 cute shaped erasers",
+      "Cat-paw squishy",
+      "Handwritten thank-you card"
+    ],
+    miniItems: [
+      "Pocket notebook",
+      "Mini sleepy animal sticker set",
+      "1 gel pen",
+      "2 pencils",
+      "Mini pencil pouch",
+      "1 shaped eraser",
+      "Cat-paw squishy",
+      "Thank-you note"
+    ]
+  },
+  {
+    id: "boba",
+    name: "The Boba & Sweet Treats Box",
+    badge: "Cream · Strawberry",
+    artClass: "art-boba",
+    doodles: ["🧋", "🍩", "🍓"],
+    deluxeItems: [
+      "Cream notebook, lined or dot-grid",
+      "Bubble tea and dessert handmade stickers",
+      "2 gel pens in strawberry and cream",
+      "5 pencils",
+      "Matching sweet-treat pencil case",
+      "3 dessert-shaped erasers",
+      "Donut squishy",
+      "Handwritten thank-you card"
+    ],
+    miniItems: [
+      "Pocket notebook",
+      "Mini boba and dessert sticker set",
+      "1 gel pen",
+      "2 pencils",
+      "Mini pencil pouch",
+      "1 dessert eraser",
+      "Donut squishy",
+      "Thank-you note"
+    ]
+  },
+  {
+    id: "study",
+    name: "The Clean Study Aesthetic Box",
+    badge: "Sage · Beige",
+    artClass: "art-study",
+    doodles: ["🌿", "📚", "☁️"],
+    deluxeItems: [
+      "Sage notebook, lined or dot-grid",
+      "Plant and study handmade stickers",
+      "2 gel pens in sage and beige",
+      "5 pencils",
+      "Matching study pencil case",
+      "3 simple shaped erasers",
+      "Minimalist mochi squishy",
+      "Handwritten thank-you card"
+    ],
+    miniItems: [
+      "Pocket notebook",
+      "Mini plant and study sticker set",
+      "1 gel pen",
+      "2 pencils",
+      "Mini pencil pouch",
+      "1 shaped eraser",
+      "Mochi squishy",
+      "Thank-you note"
+    ]
+  },
+  {
+    id: "pixel",
+    name: "The Retro & Pixel Box",
+    badge: "Neon green · Purple",
+    artClass: "art-pixel",
+    doodles: ["👾", "🎮", "⭐"],
+    deluxeItems: [
+      "Pixel notebook, lined or dot-grid",
+      "Original pixel-art handmade stickers",
+      "2 gel pens in neon green and purple",
+      "5 pencils",
+      "Matching retro pencil case",
+      "3 pixel-shaped erasers",
+      "Pixel controller or alien squishy",
+      "Handwritten thank-you card"
+    ],
+    miniItems: [
+      "Pocket notebook",
+      "Mini original pixel sticker set",
+      "1 gel pen",
+      "2 pencils",
+      "Mini pencil pouch",
+      "1 pixel eraser",
+      "Pixel squishy",
+      "Thank-you note"
+    ]
+  },
+  {
+    id: "ocean",
+    name: "The Ocean & Nature Box",
+    badge: "Teal · Ocean blue",
+    artClass: "art-ocean",
+    doodles: ["🐋", "🐢", "🌊"],
+    deluxeItems: [
+      "Ocean notebook, lined or dot-grid",
+      "Sea creature and wave handmade stickers",
+      "2 gel pens in teal and ocean blue",
+      "5 pencils",
+      "Matching ocean pencil case",
+      "3 sea-shaped erasers",
+      "Whale or turtle squishy",
+      "Handwritten thank-you card"
+    ],
+    miniItems: [
+      "Pocket notebook",
+      "Mini sea creature sticker set",
+      "1 gel pen",
+      "2 pencils",
+      "Mini pencil pouch",
+      "1 wave eraser",
+      "Whale or turtle squishy",
+      "Thank-you note"
+    ]
+  }
+];
+
+// Custom box builder choices
+const BUILDER_SIZES = [
+  { id: "deluxe", label: "Deluxe Box", hint: "Full 14-piece bundle" },
+  { id: "mini", label: "Mini Box", hint: "School pocket-money edition" }
+];
+
+const PALETTES = [
+  { id: "pink", label: "Pastel Pink", hint: "Pink, cream, and soft blush", colors: ["#FF8FAB", "#FFD6E4", "#FFF1F5"], preview: "linear-gradient(145deg, #FFD0DC, #FFE4EC)" },
+  { id: "sage", label: "Sage & Beige", hint: "Calm study colors", colors: ["#9DC8A8", "#E7D7C1", "#F4EFE4"], preview: "linear-gradient(145deg, #E5F3E8, #F4EFE4)" },
+  { id: "ocean", label: "Ocean Blue", hint: "Teal, sky, and wave blue", colors: ["#72EFDD", "#7EC8E3", "#D7F3FF"], preview: "linear-gradient(145deg, #C9F8F1, #B9E4FF)" },
+  { id: "pixel", label: "Neon Pixel", hint: "Neon green and purple", colors: ["#B6F25C", "#BDB2FF", "#7C5CFF"], preview: "linear-gradient(145deg, #D8FFB0, #E4DEFF)" },
+  { id: "surprise", label: "Surprise Mix", hint: "We pick a happy color mix", colors: ["#FF8FAB", "#FFD166", "#72EFDD"], preview: "linear-gradient(145deg, #FFD0DC, #FFE7A8, #C9F8F1)" }
+];
+
+const SQUISHIES = [
+  { id: "animal", label: "Cute Animal", hint: "Cats, bunnies, and sleepy pals", emoji: "🐰" },
+  { id: "food", label: "Sweet Food / Boba", hint: "Donuts, boba, and snacks", emoji: "🧋" },
+  { id: "ocean", label: "Ocean Creature", hint: "Whales, turtles, and waves", emoji: "🐢" },
+  { id: "cosmic", label: "Cosmic / Star", hint: "Stars, moons, and sparkles", emoji: "⭐" },
+  { id: "surprise", label: "Surprise Squishy", hint: "We choose a squishy for you", emoji: "🎁" }
+];
+
+const STICKER_PACKS = [
+  { id: "kawaii", label: "Kawaii Animals", hint: "Sleepy animal doodles" },
+  { id: "boba", label: "Boba & Snacks", hint: "Drinks, fruit, and desserts" },
+  { id: "study", label: "Motivational Study", hint: "Plants, books, and kind notes" },
+  { id: "pixel", label: "Original Pixel Art", hint: "Tiny handmade pixel drawings" },
+  { id: "custom", label: "Custom Request", hint: "Tell us your idea in the note" }
+];
+
+const EXTRAS = [
+  { id: "squishy", label: "Extra Squishy", hint: "One more slow-rising squishy" },
+  { id: "stickers", label: "Bonus Handmade Sticker Sheet", hint: "An extra sheet of original stickers" },
+  { id: "nametag", label: "Personalized Name Tag", hint: "Your name on the box" }
+];
+
+// Sticker gallery cards. These are drawings made with emoji and CSS for now.
+// PHOTO: replace a card's art later with <img src="photos/sticker-cat.png" alt="Sleepy cat sticker">
+const GALLERY_STICKERS = [
+  { name: "Sleepy Loaf Cat", note: "A round cat sticker, drawn from scratch.", art: "🐱" },
+  { name: "Happy Boba Cup", note: "Bubble tea with a tiny smile.", art: "🧋" },
+  { name: "Study Sprout", note: "A plant cheering on your homework.", art: "🌱" },
+  { name: "Pixel Star", note: "An original 8-bit sparkle.", art: "⭐" },
+  { name: "Wave Hello Whale", note: "A little whale from our ocean set.", art: "🐋" },
+  { name: "Pencil Pal", note: "A pencil friend for the pencil case.", art: "✏️" }
+];
+
+// FAQ questions and answers
+const FAQS = [
+  {
+    question: "How long does delivery take?",
+    answer: "Local delivery in Athens is usually arranged within a few days after we confirm your order. Box Now locker shipping in Greece usually takes a few extra days, depending on the locker and the courier."
+  },
+  {
+    question: "Can I request specific colors?",
+    answer: "Yes! Use Build Your Own Box and leave a note, or write your color wish in the checkout notes. We will confirm what we can pack before your box is finished."
+  },
+  {
+    question: "How do I pay?",
+    answer: "For local orders, you pay when the box is given to you. For Box Now shipping, a parent can help with a transfer. Please email the copied order receipt to " + ORDER_EMAIL + " first so we can confirm the total."
+  },
+  {
+    question: "How are self-care boxes priced?",
+    answer: "Each self-care box costs the same as the items inside added together. The handwritten note is free. If you have allergies or sensitive skin, tell us in the checkout notes and we will confirm what we pack."
+  },
+  {
+    question: "Are the stickers handmade?",
+    answer: "Yes. Every sticker is hand-drawn and hand-cut by us. The artwork is 100% original, with no copied characters."
+  }
+];
+
+/* =========================================================
+   PAGE MEMORY
+   These variables remember what the visitor has chosen.
+   ========================================================= */
+
+let catalogSize = "deluxe"; // Which size the catalog is showing
+let cart = loadCart();      // Items in the shopping cart
+let lastReceipt = "";       // The receipt text, ready to copy
+
+const builder = {
+  size: "deluxe",
+  palette: "pink",
+  squishy: "animal",
+  stickers: "kawaii",
+  extras: [],
+  note: ""
+};
+
+// How many of each self-care item the customer picked, like { lipBalm: 2 }
+let carePicks = {};
+
+/* =========================================================
+   SMALL HELPERS
+   ========================================================= */
+
+// Turn a number into a euro price, like €30 or €12.50
+function euro(amount) {
+  const rounded = Math.round(amount * 100) / 100; // Keep only whole cents
+  return "€" + (Number.isInteger(rounded) ? rounded : rounded.toFixed(2));
+}
+
+// Keep visitor text safe before we put it on the page
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+// Put ORDER_EMAIL into every email link on the page
+function fillOrderEmail() {
+  document.querySelectorAll("[data-order-email]").forEach(function (link) {
+    link.textContent = ORDER_EMAIL;
+    link.href = "mailto:" + ORDER_EMAIL;
+  });
+}
+
+// Find a choice in a list by its id
+function findById(list, id) {
+  return list.find(function (item) {
+    return item.id === id;
+  });
+}
+
+// Show a short message at the bottom of the screen
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(function () {
+    toast.classList.remove("is-visible");
+  }, 1800);
+}
+
+/* =========================================================
+   CART STORAGE
+   The cart is saved in the browser so a refresh does not empty it.
+   ========================================================= */
+
+function loadCart() {
+  try {
+    const saved = localStorage.getItem("squishScribbleCart");
+    return saved ? JSON.parse(saved) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveCart() {
+  localStorage.setItem("squishScribbleCart", JSON.stringify(cart));
+}
+
+function cartCount() {
+  return cart.reduce(function (total, item) {
+    return total + item.qty;
+  }, 0);
+}
+
+function cartTotal() {
+  return cart.reduce(function (total, item) {
+    return total + item.price * item.qty;
+  }, 0);
+}
+
+function updateCartBadge() {
+  document.getElementById("cartCount").textContent = "(" + cartCount() + ")";
+}
+
+/* =========================================================
+   WHAT'S INSIDE CARDS
+   ========================================================= */
+
+function renderInsideCards() {
+  const grid = document.getElementById("insideGrid");
+  grid.innerHTML = DELUXE_ITEMS.map(function (item, index) {
+    return (
+      '<button class="inside-card" type="button" data-inside="' + index + '">' +
+        '<span class="inside-emoji" aria-hidden="true">' + item.emoji + "</span>" +
+        "<strong>" + escapeHtml(item.title) + "</strong>" +
+        "<span>" + escapeHtml(item.blurb) + "</span>" +
+      "</button>"
+    );
+  }).join("");
+
+  grid.querySelectorAll(".inside-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      const item = DELUXE_ITEMS[Number(card.dataset.inside)];
+      openDetail(item);
+    });
+  });
+}
+
+function openDetail(item) {
+  document.getElementById("detailEmoji").textContent = item.emoji;
+  document.getElementById("detailTitle").textContent = item.title;
+  document.getElementById("detailText").textContent = item.detail;
+  showLayer("detailModal", "detailBackdrop");
+}
+
+/* =========================================================
+   READY-MADE CATALOG
+   ========================================================= */
+
+function renderCatalog() {
+  const grid = document.getElementById("productGrid");
+  const price = PRICES[catalogSize];
+  const sizeLabel = catalogSize === "deluxe" ? "Deluxe Box" : "Mini Box";
+
+  document.getElementById("sizeNote").textContent =
+    catalogSize === "deluxe"
+      ? "Showing the full Deluxe bundle: 14 pieces, including a squishy."
+      : "Showing the Mini school edition: a smaller set with a squishy, packed for pocket money.";
+
+  grid.innerHTML = PRODUCTS.map(function (product) {
+    const items = catalogSize === "deluxe" ? product.deluxeItems : product.miniItems;
+    const doodles = product.doodles.map(function (doodle, index) {
+      const spots = [
+        "left:18px;bottom:22px;",
+        "right:22px;top:48px;",
+        "left:46%;bottom:28px;"
+      ];
+      return '<span class="doodle" style="' + spots[index] + '">' + doodle + "</span>";
+    }).join("");
+
+    // PHOTO: When you have a real photo of this box, add photo: "photos/your-file.jpg"
+    // inside that product in the PRODUCTS list. The picture will replace this artwork.
+    const art = product.photo
+      ? '<img src="' + escapeHtml(product.photo) + '" alt="' + escapeHtml(product.name) + '" />'
+      : doodles +
+        '<span class="orb" style="width:90px;height:90px;background:rgba(255,255,255,0.45);right:16px;bottom:-20px;"></span>' +
+        '<span class="orb" style="width:54px;height:54px;background:rgba(255,255,255,0.55);left:24px;top:42px;"></span>';
+
+    return (
+      '<article class="product-card">' +
+        '<div class="product-art ' + product.artClass + '">' +
+          "<!-- PHOTO: Real photo for " + escapeHtml(product.name) + " goes in PRODUCTS as photo: \"photos/....jpg\" -->" +
+          '<span class="theme-badge">' + escapeHtml(product.badge) + "</span>" +
+          art +
+        "</div>" +
+        '<div class="product-body">' +
+          "<h3>" + escapeHtml(product.name) + "</h3>" +
+          '<div class="price-row"><span>' + sizeLabel + '</span><span class="price">' + euro(price) + "</span></div>" +
+          '<ul class="item-list">' +
+            items.map(function (line) {
+              return "<li>" + escapeHtml(line) + "</li>";
+            }).join("") +
+          "</ul>" +
+          '<button class="btn btn-primary" type="button" data-add="' + product.id + '">Add to Cart</button>' +
+        "</div>" +
+      "</article>"
+    );
+  }).join("");
+
+  grid.querySelectorAll("[data-add]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      addReadyMadeToCart(button.dataset.add);
+    });
+  });
+}
+
+function setCatalogSize(size) {
+  catalogSize = size;
+  document.querySelectorAll(".size-option").forEach(function (button) {
+    const active = button.dataset.size === size;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  renderCatalog();
+}
+
+function addReadyMadeToCart(productId) {
+  const product = findById(PRODUCTS, productId);
+  const cartId = product.id + "-" + catalogSize;
+  const existing = cart.find(function (item) {
+    return item.id === cartId;
+  });
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      id: cartId,
+      name: product.name,
+      sizeLabel: catalogSize === "deluxe" ? "Deluxe Box" : "Mini Box",
+      price: PRICES[catalogSize],
+      qty: 1,
+      details: catalogSize === "deluxe" ? product.deluxeItems : product.miniItems
+    });
+  }
+
+  saveCart();
+  updateCartBadge();
+  renderCart();
+  showToast(product.name + " added to cart");
+}
+
+/* =========================================================
+   CUSTOM BOX BUILDER
+   ========================================================= */
+
+function renderChoiceButtons(containerId, list, selectedId, groupName) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = list.map(function (choice) {
+    const priceBit = choice.id === "deluxe" || choice.id === "mini"
+      ? " · " + euro(PRICES[choice.id])
+      : "";
+    const swatches = choice.colors
+      ? choice.colors.map(function (color) {
+          return '<i class="swatch" style="background:' + color + '"></i>';
+        }).join("")
+      : "";
+    const selected = Array.isArray(selectedId)
+      ? selectedId.indexOf(choice.id) !== -1
+      : selectedId === choice.id;
+
+    return (
+      '<button class="choice' + (selected ? " is-selected" : "") + '" type="button" data-group="' + groupName + '" data-id="' + choice.id + '" aria-pressed="' + selected + '">' +
+        "<strong>" + swatches + escapeHtml(choice.label) + priceBit + "</strong>" +
+        "<small>" + escapeHtml(choice.hint) + (groupName === "extras" ? " · +" + euro(PRICES.extra) : "") + "</small>" +
+      "</button>"
+    );
+  }).join("");
+
+  container.querySelectorAll(".choice").forEach(function (button) {
+    button.addEventListener("click", function () {
+      chooseBuilderOption(button.dataset.group, button.dataset.id);
+    });
+  });
+}
+
+function renderBuilder() {
+  renderChoiceButtons("builderSize", BUILDER_SIZES, builder.size, "size");
+  renderChoiceButtons("builderPalette", PALETTES, builder.palette, "palette");
+  renderChoiceButtons("builderSquishy", SQUISHIES, builder.squishy, "squishy");
+  renderChoiceButtons("builderStickers", STICKER_PACKS, builder.stickers, "stickers");
+  renderChoiceButtons("builderExtras", EXTRAS, builder.extras, "extras");
+  updateSummary();
+}
+
+function chooseBuilderOption(group, id) {
+  if (group === "extras") {
+    const index = builder.extras.indexOf(id);
+    if (index === -1) {
+      builder.extras.push(id);
+    } else {
+      builder.extras.splice(index, 1);
+    }
+  } else {
+    builder[group] = id;
+  }
+  renderBuilder();
+}
+
+function builderPrice() {
+  return PRICES[builder.size] + builder.extras.length * PRICES.extra;
+}
+
+function updateSummary() {
+  const size = findById(BUILDER_SIZES, builder.size);
+  const palette = findById(PALETTES, builder.palette);
+  const squishy = findById(SQUISHIES, builder.squishy);
+  const stickers = findById(STICKER_PACKS, builder.stickers);
+  const extraLabels = builder.extras.map(function (id) {
+    return findById(EXTRAS, id).label;
+  });
+  const note = builder.note.trim() || "No special note";
+
+  document.getElementById("summaryPreview").style.background = palette.preview;
+  document.getElementById("summaryPreview").innerHTML =
+    '<span class="preview-emoji">' + squishy.emoji + "</span>";
+
+  const rows = [
+    ["Size", size.label + " (" + euro(PRICES[builder.size]) + ")"],
+    ["Palette", palette.label],
+    ["Squishy", squishy.label],
+    ["Stickers", stickers.label],
+    ["Extras", extraLabels.length ? extraLabels.join(", ") : "None"],
+    ["Note", note]
+  ];
+
+  document.getElementById("summaryList").innerHTML = rows.map(function (row) {
+    return "<li><span>" + escapeHtml(row[0]) + "</span><strong>" + escapeHtml(row[1]) + "</strong></li>";
+  }).join("");
+
+  document.getElementById("summaryPrice").textContent = euro(builderPrice());
+}
+
+function addCustomBoxToCart() {
+  const size = findById(BUILDER_SIZES, builder.size);
+  const palette = findById(PALETTES, builder.palette);
+  const squishy = findById(SQUISHIES, builder.squishy);
+  const stickers = findById(STICKER_PACKS, builder.stickers);
+  const extraLabels = builder.extras.map(function (id) {
+    return findById(EXTRAS, id).label + " (+" + euro(PRICES.extra) + ")";
+  });
+
+  const details = [
+    "Size: " + size.label,
+    "Palette: " + palette.label,
+    "Squishy: " + squishy.label,
+    "Stickers: " + stickers.label,
+    "Extras: " + (extraLabels.length ? extraLabels.join(", ") : "None")
+  ];
+
+  if (builder.note.trim()) {
+    details.push("Note: " + builder.note.trim());
+  }
+
+  cart.push({
+    id: "custom-" + Date.now(),
+    name: "Custom " + size.label,
+    sizeLabel: "Built by you",
+    price: builderPrice(),
+    qty: 1,
+    details: details
+  });
+
+  saveCart();
+  updateCartBadge();
+  renderCart();
+  showToast("Custom box added to cart");
+}
+
+/* =========================================================
+   SELF-CARE BOXES
+   ========================================================= */
+
+// Add up the prices of a list of item ids, like ["lipBalm", "sheetMask"]
+function careBoxPrice(itemIds) {
+  return itemIds.reduce(function (total, id) {
+    return total + SELF_CARE_PRICES[id];
+  }, 0);
+}
+
+// Put a self-care box in the cart. If the same box is already there, add one more.
+function addCareToCart(cartId, name, sizeLabel, price, details) {
+  const existing = cart.find(function (item) {
+    return item.id === cartId && item.price === price;
+  });
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: cartId, name: name, sizeLabel: sizeLabel, price: price, qty: 1, details: details });
+  }
+
+  saveCart();
+  updateCartBadge();
+  renderCart();
+  showToast(name + " added to cart");
+}
+
+// Draw the ready-made self-care cards
+function renderCareBoxes() {
+  const grid = document.getElementById("careGrid");
+  const spots = ["left:18px;bottom:22px;", "right:22px;top:48px;", "left:46%;bottom:28px;"];
+
+  grid.innerHTML = SELF_CARE_BOXES.map(function (box) {
+    const doodles = box.doodles.map(function (doodle, index) {
+      return '<span class="doodle" aria-hidden="true" style="' + spots[index] + '">' + doodle + "</span>";
+    }).join("");
+
+    const lines = box.items.map(function (id) {
+      return "<li>" + escapeHtml(findById(SELF_CARE_ITEMS, id).label) + " · " + euro(SELF_CARE_PRICES[id]) + "</li>";
+    }).join("");
+
+    return (
+      '<article class="product-card">' +
+        '<div class="product-art ' + box.artClass + '">' +
+          '<span class="orb" style="width:90px;height:90px;background:rgba(255,255,255,0.45);right:16px;bottom:-20px;"></span>' +
+          '<span class="orb" style="width:54px;height:54px;background:rgba(255,255,255,0.55);left:24px;top:42px;"></span>' +
+          doodles +
+          '<span class="theme-badge">' + escapeHtml(box.badge) + "</span>" +
+        "</div>" +
+        '<div class="product-body">' +
+          "<h3>" + escapeHtml(box.name) + "</h3>" +
+          '<div class="price-row"><span>Self-Care Box</span><span class="price">' + euro(careBoxPrice(box.items)) + "</span></div>" +
+          '<ul class="item-list">' + lines + "<li>Handwritten self-care note · free</li></ul>" +
+          '<button class="btn btn-primary" type="button" data-care-box="' + box.id + '">Add to Cart</button>' +
+        "</div>" +
+      "</article>"
+    );
+  }).join("");
+
+  grid.querySelectorAll("[data-care-box]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const box = findById(SELF_CARE_BOXES, button.dataset.careBox);
+      const details = box.items.map(function (id) {
+        return findById(SELF_CARE_ITEMS, id).label;
+      });
+      details.push("Handwritten self-care note");
+      addCareToCart("care-" + box.id, box.name, "Self-Care Box", careBoxPrice(box.items), details);
+    });
+  });
+}
+
+// Draw the item picker once. Later clicks only update the numbers.
+function renderCareBuilder() {
+  const container = document.getElementById("careItems");
+
+  container.innerHTML = SELF_CARE_ITEMS.map(function (item) {
+    const label = escapeHtml(item.label);
+    return (
+      '<div class="care-item" data-care-item="' + item.id + '">' +
+        '<span class="care-emoji" aria-hidden="true">' + item.emoji + "</span>" +
+        '<div class="care-text"><strong>' + label + "</strong><small>" + escapeHtml(item.hint) + "</small></div>" +
+        '<div class="care-controls">' +
+          '<span class="care-item-price">' + euro(SELF_CARE_PRICES[item.id]) + "</span>" +
+          '<div class="qty-controls">' +
+            '<button type="button" data-care-step="-1" aria-label="Remove one ' + label + '">−</button>' +
+            '<strong class="care-qty">0</strong>' +
+            '<button type="button" data-care-step="1" aria-label="Add one ' + label + '">+</button>' +
+          "</div>" +
+        "</div>" +
+      "</div>"
+    );
+  }).join("");
+
+  container.querySelectorAll("[data-care-step]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const id = button.closest("[data-care-item]").dataset.careItem;
+      const next = (carePicks[id] || 0) + Number(button.dataset.careStep);
+      carePicks[id] = Math.max(0, Math.min(SELF_CARE_MAX, next));
+      updateCareSummary();
+    });
+  });
+
+  const noteField = document.getElementById("careNote");
+  noteField.addEventListener("input", function () {
+    document.getElementById("careNoteCount").textContent = String(noteField.value.length);
+  });
+
+  document.getElementById("addCareBox").addEventListener("click", addCustomCareBox);
+  document.getElementById("clearCareBox").addEventListener("click", clearCareBox);
+
+  updateCareSummary();
+}
+
+// The items the customer has picked so far
+function pickedCareItems() {
+  return SELF_CARE_ITEMS.filter(function (item) {
+    return carePicks[item.id] > 0;
+  });
+}
+
+function customCarePrice() {
+  return pickedCareItems().reduce(function (total, item) {
+    return total + SELF_CARE_PRICES[item.id] * carePicks[item.id];
+  }, 0);
+}
+
+function updateCareSummary() {
+  const picked = pickedCareItems();
+  const isEmpty = picked.length === 0;
+  const total = euro(customCarePrice());
+  const count = picked.reduce(function (sum, item) {
+    return sum + carePicks[item.id];
+  }, 0);
+
+  // Refresh each item in the picker
+  document.querySelectorAll("[data-care-item]").forEach(function (card) {
+    const qty = carePicks[card.dataset.careItem] || 0;
+    card.classList.toggle("is-selected", qty > 0);
+    card.querySelector(".care-qty").textContent = String(qty);
+    card.querySelector('[data-care-step="-1"]').disabled = qty === 0;
+    card.querySelector('[data-care-step="1"]').disabled = qty >= SELF_CARE_MAX;
+  });
+
+  document.getElementById("carePreview").innerHTML = isEmpty
+    ? "<span>🎁</span>"
+    : picked.map(function (item) { return "<span>" + item.emoji + "</span>"; }).join("");
+  document.getElementById("carePreview").classList.toggle("is-empty", isEmpty);
+
+  document.getElementById("careEmpty").hidden = !isEmpty;
+  document.getElementById("careList").hidden = isEmpty;
+  document.getElementById("clearCareBox").hidden = isEmpty;
+  document.getElementById("addCareBox").disabled = isEmpty;
+
+  document.getElementById("careList").innerHTML = isEmpty ? "" : picked.map(function (item) {
+    const qty = carePicks[item.id];
+    return "<li><span>" + qty + " × " + escapeHtml(item.label) + "</span><strong>" + euro(SELF_CARE_PRICES[item.id] * qty) + "</strong></li>";
+  }).join("") + "<li><span>Handwritten note</span><strong>Free</strong></li>";
+
+  document.getElementById("carePrice").textContent = total;
+  document.getElementById("careMobilePrice").textContent = total;
+  document.getElementById("careMobileCount").textContent = count + (count === 1 ? " item" : " items");
+}
+
+function clearCareBox() {
+  carePicks = {};
+  document.getElementById("careNote").value = "";
+  document.getElementById("careNoteCount").textContent = "0";
+  updateCareSummary();
+}
+
+function addCustomCareBox() {
+  const picked = pickedCareItems();
+  if (picked.length === 0) {
+    showToast("Pick at least one item first");
+    return;
+  }
+
+  const note = document.getElementById("careNote").value.trim();
+  const details = picked.map(function (item) {
+    const qty = carePicks[item.id];
+    return qty + "x " + item.label + " (" + euro(SELF_CARE_PRICES[item.id] * qty) + ")";
+  });
+  details.push(note ? "Note: " + note : "Handwritten self-care note");
+
+  // The same items and note make the same id, so a repeat adds to the quantity
+  addCareToCart("care-custom-" + details.join("|"), "Custom Self-Care Box", "Built by you", customCarePrice(), details);
+  clearCareBox();
+}
+
+/* =========================================================
+   STICKER GALLERY AND FAQ
+   ========================================================= */
+
+function renderGallery() {
+  document.getElementById("stickerGrid").innerHTML = GALLERY_STICKERS.map(function (sticker) {
+    return (
+      '<article class="sticker-card" tabindex="0">' +
+        "<!-- PHOTO: A real sticker photo can replace this drawing later. -->" +
+        '<div class="sticker-art" aria-hidden="true">' + stickerArt(sticker.art) + "</div>" +
+        "<h3>" + escapeHtml(sticker.name) + "</h3>" +
+        "<p>" + escapeHtml(sticker.note) + "</p>" +
+      "</article>"
+    );
+  }).join("");
+}
+
+// A simple SVG sticker shape with an emoji in the middle
+function stickerArt(emoji) {
+  return (
+    '<svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-hidden="true">' +
+      '<path d="M60 8c18 0 34 8 42 22 8 14 8 32 0 46-8 16-24 28-42 28S26 92 18 76C10 62 10 44 18 30 26 16 42 8 60 8z" fill="#FFF6D8" stroke="#2B2D42" stroke-width="3"/>' +
+      '<circle cx="60" cy="58" r="28" fill="#FFFFFF"/>' +
+      '<text x="60" y="68" text-anchor="middle" font-size="28">' + emoji + "</text>" +
+    "</svg>"
+  );
+}
+
+function renderFaqs() {
+  const list = document.getElementById("faqList");
+  const email = escapeHtml(ORDER_EMAIL);
+  const emailLink = '<a class="order-email" href="mailto:' + email + '">' + email + "</a>";
+  list.innerHTML = FAQS.map(function (faq, index) {
+    return (
+      '<div class="faq-item">' +
+        '<button class="faq-question" type="button" aria-expanded="false" data-faq="' + index + '">' +
+          "<span>" + escapeHtml(faq.question) + "</span>" +
+          '<span class="faq-icon" aria-hidden="true">+</span>' +
+        "</button>" +
+        '<div class="faq-answer">' + escapeHtml(faq.answer).replace(email, function () { return emailLink; }) + "</div>" +
+      "</div>"
+    );
+  }).join("");
+
+  list.querySelectorAll(".faq-question").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const item = button.parentElement;
+      const open = item.classList.contains("is-open");
+
+      // Close every answer, then open this one if it was closed
+      list.querySelectorAll(".faq-item").forEach(function (faqItem) {
+        faqItem.classList.remove("is-open");
+        faqItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+      });
+
+      if (!open) {
+        item.classList.add("is-open");
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+}
+
+/* =========================================================
+   SHOPPING CART DRAWER
+   ========================================================= */
+
+function renderCart() {
+  const body = document.getElementById("cartBody");
+  const proceed = document.getElementById("proceedOrder");
+  document.getElementById("cartTotal").textContent = euro(cartTotal());
+
+  if (cart.length === 0) {
+    body.innerHTML =
+      '<div class="empty-cart">' +
+        "<p>Your cart is empty.</p>" +
+        "<p>Add a ready-made box or build a custom one.</p>" +
+      "</div>";
+    proceed.disabled = true;
+    return;
+  }
+
+  proceed.disabled = false;
+  body.innerHTML = cart.map(function (item, index) {
+    return (
+      '<article class="cart-item">' +
+        "<h3>" + escapeHtml(item.name) + "</h3>" +
+        "<p>" + escapeHtml(item.sizeLabel) + " · " + escapeHtml(item.details.join(" · ")) + "</p>" +
+        '<div class="cart-item-row">' +
+          '<div class="qty-controls">' +
+            '<button type="button" data-qty="-1" data-index="' + index + '" aria-label="Decrease quantity">−</button>' +
+            "<strong>" + item.qty + "</strong>" +
+            '<button type="button" data-qty="1" data-index="' + index + '" aria-label="Increase quantity">+</button>' +
+          "</div>" +
+          "<strong>" + euro(item.price * item.qty) + "</strong>" +
+        "</div>" +
+        '<button class="remove-btn" type="button" data-remove="' + index + '">Remove</button>' +
+      "</article>"
+    );
+  }).join("");
+
+  body.querySelectorAll("[data-qty]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      changeQty(Number(button.dataset.index), Number(button.dataset.qty));
+    });
+  });
+
+  body.querySelectorAll("[data-remove]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      cart.splice(Number(button.dataset.remove), 1);
+      saveCart();
+      updateCartBadge();
+      renderCart();
+    });
+  });
+}
+
+function changeQty(index, change) {
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  saveCart();
+  updateCartBadge();
+  renderCart();
+}
+
+function openCart() {
+  renderCart();
+  showLayer("cartDrawer", "drawerBackdrop");
+}
+
+function closeCart() {
+  hideLayer("cartDrawer", "drawerBackdrop");
+}
+
+/* =========================================================
+   CHECKOUT, RECEIPT, AND CONFETTI
+   ========================================================= */
+
+function openCheckout() {
+  if (cart.length === 0) {
+    showToast("Add a box before checking out");
+    return;
+  }
+  closeCart();
+  document.getElementById("formError").hidden = true;
+  showLayer("checkoutModal", "checkoutBackdrop");
+}
+
+function closeCheckout() {
+  hideLayer("checkoutModal", "checkoutBackdrop");
+}
+
+function deliveryLabel(value) {
+  if (value === "boxnow") {
+    return "Box Now locker shipping in Greece";
+  }
+  return "Local";
+}
+
+function buildReceipt(order) {
+  const lines = [];
+  lines.push(BRAND_NAME + " — Order");
+  lines.push("Order ID: " + order.id);
+  lines.push("");
+  lines.push("Name: " + order.name);
+  if (order.parentName) {
+    lines.push("Parent's name: " + order.parentName);
+  }
+  lines.push("Contact: " + order.contact);
+  lines.push("Delivery: " + deliveryLabel(order.delivery));
+  lines.push("Notes: " + (order.notes || "None"));
+  lines.push("");
+  lines.push("Items:");
+
+  cart.forEach(function (item) {
+    lines.push(
+      item.qty + "x " + item.name + " (" + item.sizeLabel + ") — " + euro(item.price * item.qty)
+    );
+    item.details.forEach(function (detail) {
+      lines.push("   - " + detail);
+    });
+  });
+
+  lines.push("");
+  lines.push("Grand total: " + euro(cartTotal()));
+  lines.push("");
+  lines.push("Payment: pay when the box is given to you for local orders, or parent-assisted transfer for Box Now shipping.");
+  lines.push("Please email this receipt to " + ORDER_EMAIL + " so we can confirm and pack the order.");
+  return lines.join("\n");
+}
+
+function submitOrder(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("orderName").value.trim();
+  const parentName = document.getElementById("parentName").value.trim();
+  const contact = document.getElementById("orderContact").value.trim();
+  const notes = document.getElementById("orderNotes").value.trim();
+  const under18 = document.getElementById("under18").checked;
+  const deliveryInput = document.querySelector('input[name="delivery"]:checked');
+  const error = document.getElementById("formError");
+
+  if (!name || !contact || !deliveryInput) {
+    error.hidden = false;
+    error.textContent = "Please add your name, a way to contact you, and a delivery method.";
+    return;
+  }
+
+  if (under18 && !parentName) {
+    error.hidden = false;
+    error.textContent = "Please add a parent's name, since you are under 18.";
+    return;
+  }
+
+  const order = {
+    id: "SS-" + Date.now().toString().slice(-6),
+    name: name,
+    parentName: parentName,
+    contact: contact,
+    delivery: deliveryInput.value,
+    notes: notes
+  };
+
+  lastReceipt = buildReceipt(order);
+  document.getElementById("receiptText").textContent = lastReceipt;
+  document.getElementById("copyStatus").textContent = "";
+
+  closeCheckout();
+  showLayer("receiptModal", "receiptBackdrop");
+  launchConfetti();
+
+  // The order is copied by the customer. Nothing is sent to a server from this page.
+  cart = [];
+  saveCart();
+  updateCartBadge();
+  renderCart();
+}
+
+async function copyReceipt() {
+  const status = document.getElementById("copyStatus");
+  try {
+    await navigator.clipboard.writeText(lastReceipt);
+    status.textContent = "Copied! You can paste it into an email to " + ORDER_EMAIL + " now.";
+  } catch (error) {
+    // Older browsers can still copy from a temporary text box
+    const helper = document.createElement("textarea");
+    helper.value = lastReceipt;
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
+    status.textContent = "Copied! You can paste it into an email to " + ORDER_EMAIL + " now.";
+  }
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const context = canvas.getContext("2d");
+  const colors = ["#FF8FAB", "#72EFDD", "#FFD166", "#BDB2FF", "#FFFFFF"];
+  const pieces = [];
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  for (let i = 0; i < 140; i += 1) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height,
+      size: 6 + Math.random() * 8,
+      color: colors[i % colors.length],
+      speed: 2 + Math.random() * 4,
+      drift: -1 + Math.random() * 2,
+      spin: Math.random() * 360
+    });
+  }
+
+  const started = performance.now();
+
+  function frame(now) {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(function (piece) {
+      piece.y += piece.speed;
+      piece.x += piece.drift;
+      piece.spin += 4;
+      context.save();
+      context.translate(piece.x, piece.y);
+      context.rotate((piece.spin * Math.PI) / 180);
+      context.fillStyle = piece.color;
+      context.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * 0.6);
+      context.restore();
+    });
+
+    if (now - started < 2600) {
+      requestAnimationFrame(frame);
+    } else {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
+/* =========================================================
+   OPEN AND CLOSE HELPERS
+   ========================================================= */
+
+function showLayer(panelId, backdropId) {
+  document.getElementById(panelId).hidden = false;
+  document.getElementById(backdropId).hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function hideLayer(panelId, backdropId) {
+  document.getElementById(panelId).hidden = true;
+  document.getElementById(backdropId).hidden = true;
+
+  const anyOpen =
+    !document.getElementById("cartDrawer").hidden ||
+    !document.getElementById("checkoutModal").hidden ||
+    !document.getElementById("receiptModal").hidden ||
+    !document.getElementById("detailModal").hidden;
+
+  if (!anyOpen) {
+    document.body.style.overflow = "";
+  }
+}
+
+function closeTopLayer() {
+  if (!document.getElementById("detailModal").hidden) {
+    hideLayer("detailModal", "detailBackdrop");
+  } else if (!document.getElementById("receiptModal").hidden) {
+    hideLayer("receiptModal", "receiptBackdrop");
+  } else if (!document.getElementById("checkoutModal").hidden) {
+    closeCheckout();
+  } else if (!document.getElementById("cartDrawer").hidden) {
+    closeCart();
+  }
+}
+
+/* =========================================================
+   START THE PAGE
+   This runs once, after the HTML has loaded.
+   ========================================================= */
+
+function startShop() {
+  fillOrderEmail();
+  renderInsideCards();
+  renderCatalog();
+  renderBuilder();
+  renderCareBoxes();
+  renderCareBuilder();
+  renderGallery();
+  renderFaqs();
+  renderCart();
+  updateCartBadge();
+
+  // Mobile menu
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  navToggle.addEventListener("click", function () {
+    const open = navLinks.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Catalog size switch
+  document.querySelectorAll(".size-option").forEach(function (button) {
+    button.addEventListener("click", function () {
+      setCatalogSize(button.dataset.size);
+    });
+  });
+
+  // Builder note
+  const noteField = document.getElementById("builderNote");
+  noteField.addEventListener("input", function () {
+    builder.note = noteField.value;
+    document.getElementById("noteCount").textContent = String(noteField.value.length);
+    updateSummary();
+  });
+
+  document.getElementById("addCustomBox").addEventListener("click", addCustomBoxToCart);
+
+  // Cart and checkout buttons
+  document.getElementById("cartButton").addEventListener("click", openCart);
+  document.getElementById("closeCart").addEventListener("click", closeCart);
+  document.getElementById("drawerBackdrop").addEventListener("click", closeCart);
+  document.getElementById("proceedOrder").addEventListener("click", openCheckout);
+  document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
+  document.getElementById("checkoutBackdrop").addEventListener("click", closeCheckout);
+  document.getElementById("checkoutForm").addEventListener("submit", submitOrder);
+  document.getElementById("closeReceipt").addEventListener("click", function () {
+    hideLayer("receiptModal", "receiptBackdrop");
+  });
+  document.getElementById("receiptBackdrop").addEventListener("click", function () {
+    hideLayer("receiptModal", "receiptBackdrop");
+  });
+  document.getElementById("copyOrder").addEventListener("click", copyReceipt);
+  document.getElementById("closeDetail").addEventListener("click", function () {
+    hideLayer("detailModal", "detailBackdrop");
+  });
+  document.getElementById("detailBackdrop").addEventListener("click", function () {
+    hideLayer("detailModal", "detailBackdrop");
+  });
+
+  // If the visitor says they are under 18, the parent name becomes required
+  document.getElementById("under18").addEventListener("change", function (event) {
+    document.getElementById("parentName").required = event.target.checked;
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeTopLayer();
+    }
+  });
+}
+
+startShop();
+  </script>
+</body>
+</html>
